@@ -3,7 +3,7 @@
 // `parts` (instead of links) is for a project made of several apps; see PartsDialog.
 // `tagline` (optional) is the one-liner in the home page's Recent work showcase; without it, the
 // showcase uses the first sentence of `description`.
-export const CATEGORIES = ['All', 'AI & ML', 'Web', 'Games', 'Mobile', 'Hardware', 'Research'];
+export const CATEGORIES = ['All', 'Backend', 'AI & ML', 'Web', 'Games', 'Mobile', 'Hardware', 'Research'];
 
 export const PROJECTS = [
   {
@@ -14,10 +14,10 @@ export const PROJECTS = [
     period: 'Sep 2026 — Present',
     status: 'In progress',
     note: 'Venture Creation coursework',
-    categories: ['AI & ML', 'Web'],
+    categories: ['Backend', 'AI & ML', 'Web'],
     description:
-      'Product photos for Indonesian small sellers, straight from their phone. Send a plain snapshot and get back studio-style shots sized exactly for Shopee, Tokopedia, TikTok Shop and Instagram, with a human reviewer checking every photo before it goes out. It\'s a pilot, and the whole order flow works end to end, from upload and payment to the review queue and delivery. I built the image side to run locally with no paid AI: a Python pipeline cuts the product out and corrects its colour, and the server places it on a lit studio backdrop with a soft contact shadow. The product\'s own pixels are never regenerated, so labels stay readable. The top pack adds a duo shot, a second blurred copy behind the product for depth of field, laid out differently every time. I also redesigned the web app (home page, order flow, a how-it-works page). Payment is still a stand-in, and WhatsApp delivery waits until after the pilot.',
-    tags: ['React', 'Express', 'Python', 'Image Processing'],
+      'Product photos for Indonesian small sellers, straight from their phone. Send a plain snapshot and get back studio-style shots sized exactly for Shopee, Tokopedia, TikTok Shop and Instagram, with a human reviewer checking every photo before it goes out. It\'s a pilot on an Express API, and the whole order flow works end to end, from upload and payment to the review queue and delivery. I built the image side of the backend to run locally with no paid AI: a Python service (FastAPI) cuts the product out and corrects its colour, I plugged it into the Express server as an image provider with a timeout and one retry, and the server places the product on a lit studio backdrop with a soft contact shadow. The product\'s own pixels are never regenerated, so labels stay readable. The top pack adds a duo shot, a second blurred copy behind the product for depth of field, laid out differently every time. I also redesigned the web app (home page, order flow, a how-it-works page). Payment is still a stand-in, and WhatsApp delivery waits until after the pilot.',
+    tags: ['Node.js', 'Express', 'Python', 'FastAPI', 'React'],
     links: [{ label: 'GitHub', url: 'https://github.com/gretil3/fotoin' }],
   },
   {
@@ -100,7 +100,7 @@ export const PROJECTS = [
     period: 'Sep 2026 — Present',
     status: 'In progress',
     video: '/projects/owi.mp4',
-    categories: ['AI & ML', 'Web'],
+    categories: ['Backend', 'AI & ML', 'Web'],
     description:
       'Will read the comment section under a social media post and report which way it leans, and whether that lean grew on its own or was pushed by buzzers. It looks for coordination, not a lopsided score. It\'s early days: the interface is built and the live demo answers from five sample cases, and we\'ve scraped our first few thousand comments. No model has been trained yet.',
     tags: ['TypeScript', 'React', 'Express', 'Data Scraping'],
@@ -158,10 +158,10 @@ export const PROJECTS = [
     title: 'Before',
     period: 'Sep 2026 — Present',
     status: 'In progress',
-    categories: ['Mobile'],
+    categories: ['Backend', 'Mobile'],
     description:
-      'A photo app for before-and-after pairs. Snap the BEFORE and it waits as a draft with a running timer and an optional reminder, then snap the AFTER and the pair posts to a full-screen feed where you drag to wipe from one photo to the other. It\'s a private app for our team of four, with Google sign-in, likes and comments. I moved it from a local prototype onto Firebase (sign-in, database, photo storage and security rules), and built GIF capture and the share export, which renders the reveal as a 9:16 video for Instagram or WhatsApp, frame by frame through the phone\'s video encoder.',
-    tags: ['Kotlin', 'Jetpack Compose', 'Firebase', 'CameraX'],
+      'A photo app for before-and-after pairs. Snap the BEFORE and it waits as a draft with a running timer and an optional reminder, then snap the AFTER and the pair posts to a full-screen feed where you drag to wipe from one photo to the other. It\'s a private app for our team of four, with Google sign-in, likes and comments. I moved it from a local prototype onto Firebase and own its backend: the Firestore data model, the security rules that decide who can read and write what, and seven Cloud Functions in Node.js for friend requests, notifications, streaks, account deletion and clean-up. Every function is safe to retry, so a repeated event never notifies or counts twice, and a spend lock shuts the app with deny-all rules if the monthly bill reaches its budget. Over 200 tests cover the rules and functions. On the app side I built GIF capture and the share export, which renders the reveal as a 9:16 video for Instagram or WhatsApp, frame by frame through the phone\'s video encoder.',
+    tags: ['Firebase', 'Cloud Functions', 'Node.js', 'Firestore Rules', 'Kotlin'],
     links: [],
   },
   {
@@ -179,15 +179,19 @@ export const PROJECTS = [
   },
   {
     id: 'glitchmare',
-    date: '2026-08',
+    date: '2026-12',
     title: 'Glitchmare',
-    period: 'Aug 2026 — Present',
-    status: 'In progress',
+    tagline: 'A horror platformer with ghosts from Indonesian folklore.',
+    video: '/projects/glitchmare.mp4',
+    period: 'Aug — Dec 2026',
     categories: ['Games'],
     description:
-      'A 2D pixel-art platformer where you collect puzzle pieces to beat the ghosts. I wrote all the code in Unity, and two friends did the art and level design. The Unity build is shelved and I am remaking the whole thing in Godot.',
-    tags: ['Unity', 'C#', 'Godot', 'Pixel Art'],
-    links: [{ label: 'GitHub', url: 'https://github.com/phuuun/Glitchmare' }],
+      'A 2D pixel-art horror platformer with ghosts from Indonesian folklore. Each of its two levels hides nine puzzle pieces, and you need all of them to cast the spell on the ghost at the end: a kuntilanak in the forest, a pocong in the ruined castle. I made the first version in Unity, then moved the whole game to Godot and added lantern checkpoints, new lighting, sounds and animations. It plays with a keyboard, a controller or touch, in the browser or as a download. Automated tests play both levels from start to finish. Two friends did the original art and level design.',
+    tags: ['Godot', 'GDScript', 'Unity', 'C#', 'Pixel Art'],
+    links: [
+      { label: 'Live demo', url: 'https://phuuun.itch.io/glitchmare' },
+      { label: 'GitHub', url: 'https://github.com/phuuun/Glitchmare' },
+    ],
   },
   {
     id: 'kratt',
